@@ -28,8 +28,7 @@ const Login = () => {
       <Background />
       <div className="Login-container">
         <form className="Login_form" onSubmit={handleSubmit}>
-          <img className="Form-logo" src={FormLogo} alt="폼 로고 이미지" />{" "}
-          {/* 폼 로고 */}
+          <img className="Form-logo" src={FormLogo} alt="폼 로고 이미지" />
           <div className="Login_Id">
             <img className="Id" src={Id} alt="아이디 이미지" />
             <input
@@ -53,8 +52,10 @@ const Login = () => {
             />
           </div>
           <input className="form_button" type="submit" value="로그인" />
+          {error && <p className="error-message">{error}</p>}{" "}
+          {/* 오류 메시지 표시 */}
         </form>
-        <p className="contact-info">문의 : 010-9249-6760</p> {/* 문의 정보 */}
+        <p className="contact-info">문의 : 010-9249-6760</p>
       </div>
     </div>
   );
