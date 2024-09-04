@@ -53,11 +53,11 @@ const Info = () => {
             )}
           </div>
         ))}
-        <div className="Info_plus">
-          <Link to="/infoplus">
-            <img className="InfoPlus" src={InfoPlus} alt="공지사항 추가" />
-          </Link>
-        </div>
+      </div>
+      <div className="Info_plus">
+        <Link to="/infoplus">
+          <img className="InfoPlus" src={InfoPlus} alt="공지사항 추가" />
+        </Link>
       </div>
     </div>
   );

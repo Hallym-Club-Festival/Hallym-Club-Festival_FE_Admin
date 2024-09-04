@@ -3,7 +3,7 @@ import "./Login.css";
 import Id from "../../assets/images/Id.png";
 import Pw from "../../assets/images/Pw.png";
 import FormLogo from "../../assets/images/FormLogo.png"; // 폼 내 로고 이미지
-import Background from "../../components/Background/Background";
+import Background2 from "../../components/Background/Background2";
 import { useNavigate } from "react-router-dom";
 import { postLogin } from "../../apis/axios";
 const Login = () => {
@@ -25,7 +25,7 @@ const Login = () => {
 
   return (
     <div>
-      <Background />
+      <Background2 />
       <div className="Login-container">
         <form className="Login_form" onSubmit={handleSubmit}>
           <img className="Form-logo" src={FormLogo} alt="폼 로고 이미지" />

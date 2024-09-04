@@ -1,14 +1,15 @@
 import axios from "axios";
 
 const axiosInstance = axios.create({
-  baseURL: "https://api-hallym-club-festival.com",
+  baseURL: "http://api-hallym-club-festival.com:3000",
   timeout: 6000,
 });
 
 //요청 인터셉터 추가하기
 axiosInstance.interceptors.request.use(
   (config) => {
-    config.headers["authorization"] = localStorage.getItem("accessToken");
+    config.headers["authorization"] =
+      "Bearer " + localStorage.getItem("accessToken");
     config.headers["refresh-token"] = localStorage.getItem("refreshToken");
     return config;
   },
