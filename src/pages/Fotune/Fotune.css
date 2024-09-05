@@ -69,6 +69,23 @@
   font-size: 10px;
   font-family: "SEBANG_Gothic_Bold";
 }
+
+.count_button {
+  display: flex;
+  justify-content: space-between; /* 버튼과 숫자 간 간격 균일하게 배치 */
+  align-items: center;
+  height: 30px;
+}
+
+.count_button button {
+  margin: 0 10px; /* 버튼에 양쪽 간격 추가 */
+}
+
+h2 {
+  display: flex;
+  justify-content: center;
+}
+
 .f_box {
   background-color: pink;
 }

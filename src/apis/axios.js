@@ -70,3 +70,108 @@ export const postInfo = async (title, content) => {
     throw error;
   }
 };
+
+export const getLost = async () => {
+  try {
+    const response = await axiosInstance.get("/lostItems/");
+
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+};
+
+export const getTreasures = async () => {
+  try {
+    const response = await axiosInstance.get("/treasures/");
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+};
+
+export const getInfo = async () => {
+  try {
+    const response = await axiosInstance.get("/notices/");
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+};
+
+export const deleteInfo = async (id) => {
+  try {
+    await axiosInstance.delete(`/notices/${id}`);
+  } catch (error) {
+    throw error;
+  }
+};
+
+// 보물 카운트 증가 요청 (새로 추가된 부분)
+export const incrementTreasureCount = async (treasureID) => {
+  try {
+    const accessToken = localStorage.getItem("accessToken");
+
+    const response = await axiosInstance.put(
+      `/treasures/${treasureID}/increment`,
+      {},
+      {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
+      }
+    );
+
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+};
+
+//보물 카운트 감소 요청 (새로 추가된 부분)
+export const decrementTreasureCount = async (treasureID) => {
+  try {
+    // 액세스 토큰을 로컬 스토리지에서 가져옴
+    const accessToken = localStorage.getItem("accessToken");
+
+    const response = await axiosInstance.put(
+      `/treasures/${treasureID}/decrement`,
+      {},
+      {
+        headers: {
+          Authorization: `Bearer ${accessToken}`, // 액세스 토큰을 헤더에 포함
+        },
+      }
+    );
+
+    if (response.status === 204) {
+      console.log("Treasure count successfully decreased");
+    }
+  } catch (error) {
+    if (error.response && error.response.status === 401) {
+      console.error("Unauthorized: Invalid or expired token");
+    } else {
+      console.error("Error:", error);
+    }
+    throw error;
+  }
+};
+
+export const getTreasuresData = async () => {
+  try {
+    const response = await axiosInstance.get("/treasures/");
+
+    // treasures 데이터는 response.data.treasures 에 들어 있습니다.
+    const treasures = response.data.treasures;
+
+    console.log("보물찾기 보물 데이터를 성공적으로 불러왔습니다:", treasures);
+
+    // treasures 데이터를 반환하거나 필요한 다른 처리를 할 수 있습니다.
+    return treasures;
+  } catch (error) {
+    console.error("보물 데이터를 불러오는 중 오류 발생:", error);
+
+    // 오류 처리 로직 추가
+    throw error;
+  }
+};

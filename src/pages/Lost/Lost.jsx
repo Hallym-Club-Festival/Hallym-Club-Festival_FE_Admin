@@ -4,9 +4,9 @@ import Background2 from "../../components/Background/Background2";
 import { FaSearch } from "react-icons/fa";
 import { IoIosArrowBack } from "react-icons/io";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
 import { Link } from "react-router-dom";
 import LostPlus from "../../assets/images/Plus.png";
+import { getLost } from "../../apis/axios";
 
 const Lost = () => {
   const [lostItems, setLostItems] = useState([]);
@@ -16,10 +16,8 @@ const Lost = () => {
   useEffect(() => {
     const fetchLostItems = async () => {
       try {
-        const response = await axios.get(
-          "http://localhost:5000/api/lost-items"
-        );
-        setLostItems(response.data);
+        const data = await getLost();
+        setLostItems(data.lostItems);
       } catch (error) {
         console.error("분실물 불러오기 오류:", error);
       }
@@ -31,13 +29,16 @@ const Lost = () => {
     setSearch(e.target.value);
   };
 
+  // Filtered lost items based on search input
+  const filteredLostItems = lostItems.filter(
+    (item) =>
+      item.ItemName.toLowerCase().includes(search.toLowerCase()) ||
+      item.FoundIn.toLowerCase().includes(search.toLowerCase())
+  );
+
   const handleClickMain = () => {
     navigate("/host");
   };
-
-  const filteredLostItems = lostItems.filter(
-    (item) => item.title.includes(search) || item.location.includes(search)
-  );
 
   return (
     <div className="lostMain">
@@ -56,25 +57,30 @@ const Lost = () => {
         <FaSearch className="lostIcon2" />
       </div>
       <div className="lostItemsContainer">
-        {filteredLostItems.map((item) => (
-          <div className="item1" key={item.ItemID}>
-            <p className="bigTitle">{item.ItemName}</p>
-            <p className="smallTitle">{item.FoundIn}</p>
-            {item.imagePath && (
-              <img
-                src={`http://api-hallym-club-festival.com:3000/lostItems${item.ImageID}`}
-                alt={item.ItemName}
-                className="lostImg"
-              />
-            )}
-          </div>
-        ))}
+        {filteredLostItems.length > 0 ? (
+          filteredLostItems.map((item) => (
+            <div className="item1" key={item.ItemID}>
+              {item.Image && item.Image.ImageURL && (
+                <img
+                  src={item.Image.ImageURL}
+                  alt={item.ItemName}
+                  className="lostImg"
+                />
+              )}
+              <div className="title-wrapper">
+                <p className="bigTitle">{item.ItemName}</p>
+                <p className="smallTitle">{item.FoundIn}</p>
+              </div>
+            </div>
+          ))
+        ) : (
+          <div className="noResults">검색 결과가 없습니다.</div> // No results message
+        )}
       </div>
-      <div className="Lost_plus">
-        <Link to="/lostplus">
-          <img className="LostPlus" src={LostPlus} alt="분실물 추가" />
-        </Link>
-      </div>
+
+      <Link to="/lostplus" className="Lost_plus">
+        <img className="LostPlus" src={LostPlus} alt="분실물 추가" />
+      </Link>
     </div>
   );
 };

@@ -1,14 +1,66 @@
-import React from "react";
-import Backgroud from "../../components/Background/Background";
+import React, { useEffect, useState } from "react";
+import Background from "../../components/Background/Background";
 import "./Host.css";
 import treasure from "../../assets/images/treasure.png";
 import Lost from "../../assets/images/Lost.png";
 import Info from "../../assets/images/Info.png";
 import { Link } from "react-router-dom";
+import { getTreasures, getLost, getInfo } from "../../apis/axios.js";
+
 const Host = () => {
+  const [treasures, setTreasures] = useState([]);
+  const [lostItems, setLostItems] = useState([]);
+  const [notices, setNotices] = useState([]);
+  useEffect(() => {
+    const fetchTreasures = async () => {
+      try {
+        const data = await getTreasures();
+        setTreasures(data.treasures);
+      } catch (error) {
+        console.error("Error fetching treasures:", error);
+      }
+    };
+
+    fetchTreasures();
+  }, []);
+
+  useEffect(() => {
+    const fetchLostItems = async () => {
+      try {
+        const data = await getLost();
+        setLostItems(data.lostItems);
+      } catch (error) {
+        console.error("Error fetching lost items:", error);
+      }
+    };
+
+    fetchLostItems();
+  }, []);
+
+  useEffect(() => {
+    const fetchNotices = async () => {
+      try {
+        const data = await getInfo();
+        setNotices(data.notices);
+      } catch (error) {
+        console.error("Error fetching notices:", error);
+      }
+    };
+    fetchNotices();
+  }, []);
+  const adjustedTreasureCount = () => {
+    let count = treasures.length; // Start with the total number of treasures
+    treasures.forEach((treasure) => {
+      if (treasure.TreasureCount === 0) {
+        count -= 1; // Subtract one if TreasureCount is 0
+      }
+    });
+    return count;
+  };
+
   return (
     <div>
-      <Backgroud />
+      <Background />
       <div className="Host_wrapper">
         <div className="Host_header">관리자 모드</div>
 
@@ -16,15 +68,14 @@ const Host = () => {
           <div className="mid-all">
             <div className="mid1">
               <div className="mid-left">
-                {" "}
                 <img className="tr" src={treasure} alt="보물상자" />
                 보물 찾기
               </div>
               <div className="mid-right">
                 <div className="right-left">
-                  <span>{0}</span>
+                  <span>{adjustedTreasureCount()}</span>
                   <span>/</span>
-                  <span>{8}</span>
+                  <span>{6}</span>
                 </div>
                 <Link to="/fotune" className="right-right">
                   <span className="row">&gt;</span>
@@ -33,13 +84,12 @@ const Host = () => {
             </div>
             <div className="mid1">
               <div className="mid-left">
-                {" "}
                 <img className="lost" src={Lost} alt="분실물" />
                 분실물
               </div>
               <div className="mid-right">
                 <div className="right-left">
-                  <span>{10}</span>
+                  <span>{lostItems.length}</span>
                 </div>
                 <Link to="/lost" className="right-right">
                   <span className="row">&gt;</span>
@@ -48,15 +98,14 @@ const Host = () => {
             </div>
             <div className="mid1">
               <div className="mid-left">
-                {" "}
                 <img className="info" src={Info} alt="공지사항" />
                 공지사항
               </div>
               <div className="mid-right">
                 <div className="right-left">
-                  <span>{10}</span>
+                  <span>{notices.length}</span>
                 </div>
-                <Link to="/info" div className="right-right">
+                <Link to="/info" className="right-right">
                   <span className="span_row">&gt;</span>
                 </Link>
               </div>

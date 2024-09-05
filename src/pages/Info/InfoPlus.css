@@ -86,6 +86,7 @@
   box-sizing: border-box;
   text-align: left;
   resize: none; /* 사용자가 크기를 조절할 수 없도록 함 */
+  font-family: "SEBANG_Gothic_Bold";
 }
 
 .IpPlus-button {
