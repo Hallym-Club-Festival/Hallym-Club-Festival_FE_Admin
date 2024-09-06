@@ -1,7 +1,29 @@
+/* QR.css */
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
 .qr {
-  display: none;
-  width: 100vw;
-  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100vh; /* 뷰포트 전체 높이 */
+  position: relative;
+  background-color: rgb(10, 18, 39);
+}
+.qr-image {
+  width: 50%;
+  height: 80%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute; /* 부모 요소 기준 중앙에 정렬 */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* 정확한 중앙 정렬을 위해 이동 */
 }
 
 @media only screen and (max-width: 768px) {

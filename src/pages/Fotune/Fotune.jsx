@@ -10,7 +10,6 @@ import {
 
 const Fotune = () => {
   const [treasures, setTreasures] = useState([]); // 보물 데이터를 저장할 상태값
-  const [count, setCount] = useState(0); // 개별 보물 카운트를 저장하는 상태
 
   useEffect(() => {
     // 페이지 로드 시 보물 데이터를 가져오는 함수 호출
@@ -30,7 +29,7 @@ const Fotune = () => {
   const increment = async (treasureID) => {
     try {
       await incrementTreasureCount(treasureID); // 보물 카운트 증가 API 호출
-      setCount(count + 1); // 상태 업데이트
+      window.location.reload(); // 페이지 새로고침
     } catch (error) {
       console.error("Error incrementing treasure count:", error);
     }
@@ -40,7 +39,7 @@ const Fotune = () => {
   const decrement = async (treasureID) => {
     try {
       await decrementTreasureCount(treasureID); // 보물 카운트 감소 API 호출
-      setCount(count - 1); // 상태 업데이트
+      window.location.reload(); // 페이지 새로고침
     } catch (error) {
       console.error("Error decrementing treasure count:", error);
     }

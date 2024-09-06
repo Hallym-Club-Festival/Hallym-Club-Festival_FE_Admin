@@ -33,12 +33,17 @@ const Info = () => {
   };
 
   const handleDelete = async (id, title) => {
-    alert(`${title} 삭제하시겠습니까?`);
-    try {
-      await deleteInfo(id);
-      setActiveMenu(null);
-    } catch (err) {
-      console.error(err);
+    const confirmDelete = window.confirm(`${title} 삭제하시겠습니까?`); // 확인 대화상자 추가
+
+    if (confirmDelete) {
+      // 사용자가 확인을 눌렀을 때만 삭제 진행
+      try {
+        await deleteInfo(id);
+        setActiveMenu(null);
+        window.location.reload(); // 페이지 새로고침
+      } catch (err) {
+        console.error(err);
+      }
     }
   };
 

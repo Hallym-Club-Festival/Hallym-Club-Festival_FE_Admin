@@ -12,19 +12,17 @@ const InfoPlus = () => {
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
 
-  const Router = useNavigate;
+  const navigate = useNavigate(); // useNavigate 훅을 호출하여 navigate 변수에 할당
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const formData = new FormData();
-    formData.append("title", title);
-    formData.append("content", content);
     try {
-      await postInfo(title, content);
+      await postInfo(title, content); // 공지사항 업로드 요청
       alert("업로드 성공");
-      Router("/info");
+      navigate("/info"); // 업로드 성공 시 페이지 이동
     } catch (error) {
-      alert(error.response ? error.response.data.message : "업로드 실패"); // BiSolidCommentError를 alert로 변경했습니다.
+      alert(error.response ? error.response.data.message : "업로드 실패");
       console.log(error);
     }
   };

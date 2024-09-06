@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom"; // useNavigate 가져오기
 import Background from "../../components/Background/Background";
 import "./Host.css";
 import treasure from "../../assets/images/treasure.png";
@@ -11,6 +12,9 @@ const Host = () => {
   const [treasures, setTreasures] = useState([]);
   const [lostItems, setLostItems] = useState([]);
   const [notices, setNotices] = useState([]);
+
+  const navigate = useNavigate(); // navigate 사용하기
+
   useEffect(() => {
     const fetchTreasures = async () => {
       try {
@@ -48,6 +52,7 @@ const Host = () => {
     };
     fetchNotices();
   }, []);
+
   const adjustedTreasureCount = () => {
     let count = treasures.length; // Start with the total number of treasures
     treasures.forEach((treasure) => {
@@ -56,6 +61,19 @@ const Host = () => {
       }
     });
     return count;
+  };
+
+  // 로그아웃 함수
+  const handleLogout = () => {
+    // 로컬 스토리지나 세션 스토리지에서 토큰 제거
+    localStorage.removeItem("token");
+    sessionStorage.removeItem("token");
+
+    // 안내 문구를 표시
+    alert("로그아웃되었습니다.");
+
+    // 로그인 페이지로 이동
+    navigate("/");
   };
 
   return (
@@ -111,7 +129,12 @@ const Host = () => {
               </div>
             </div>
           </div>
-          <input className="LogOut_button" type="submit" value="로그아웃" />
+          <input
+            className="LogOut_button"
+            type="submit"
+            value="로그아웃"
+            onClick={handleLogout} // 로그아웃 버튼 클릭 시 handleLogout 실행
+          />
         </div>
       </div>
     </div>

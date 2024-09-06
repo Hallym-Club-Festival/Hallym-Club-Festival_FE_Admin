@@ -1,5 +1,12 @@
 import axiosInstance from "./axiosInstance";
 
+// 액세스 토큰을 헤더에 추가하는 함수
+const getAuthHeaders = () => {
+  const accessToken = localStorage.getItem("accessToken");
+  return {
+    Authorization: `Bearer ${accessToken}`,
+  };
+};
 export const postLogin = async (user_id, user_password) => {
   try {
     const response = await axiosInstance.post("/auth/login", {
@@ -20,6 +27,7 @@ export const postLogin = async (user_id, user_password) => {
   }
 };
 
+// 분실물 신고 요청
 export const postLost = async (item_name, found_in, file) => {
   try {
     const formData = new FormData();
@@ -30,22 +38,17 @@ export const postLost = async (item_name, found_in, file) => {
     const response = await axiosInstance.post("/lostItems/", formData, {
       headers: {
         "Content-Type": "multipart/form-data",
+        ...getAuthHeaders(), // 헤더에 토큰 추가
       },
     });
 
-    const { accessToken, refreshToken } = response.data;
-
-    // 액세스 토큰은 메모리에 저장 (보안을 위해 localStorage 대신 메모리에 저장하는 것이 권장됩니다)
-    localStorage.setItem("accessToken", accessToken);
-
-    // 리프레시 토큰은 로컬 스토리지에 저장
-    localStorage.setItem("refreshToken", refreshToken);
-    return { accessToken, refreshToken };
+    return response.data;
   } catch (error) {
+    console.error("Error posting lost item:", error);
     throw error;
   }
 };
-
+// 공지사항 등록 요청
 export const postInfo = async (title, content) => {
   try {
     const formData = new FormData();
@@ -55,18 +58,13 @@ export const postInfo = async (title, content) => {
     const response = await axiosInstance.post("/notices/", formData, {
       headers: {
         "Content-Type": "multipart/form-data",
+        ...getAuthHeaders(), // 헤더에 토큰 추가
       },
     });
 
-    const { accessToken, refreshToken } = response.data;
-
-    // 액세스 토큰은 메모리에 저장 (보안을 위해 localStorage 대신 메모리에 저장하는 것이 권장됩니다)
-    localStorage.setItem("accessToken", accessToken);
-
-    // 리프레시 토큰은 로컬 스토리지에 저장
-    localStorage.setItem("refreshToken", refreshToken);
-    return { accessToken, refreshToken };
+    return response.data;
   } catch (error) {
+    console.error("Error posting info:", error);
     throw error;
   }
 };
@@ -101,12 +99,25 @@ export const getInfo = async () => {
 
 export const deleteInfo = async (id) => {
   try {
-    await axiosInstance.delete(`/notices/${id}`);
+    const accessToken = localStorage.getItem("accessToken"); // 액세스 토큰 가져오기
+    if (!accessToken) {
+      throw new Error("No access token found");
+    }
+
+    await axiosInstance.delete(`/notices/${id}`, {
+      headers: {
+        Authorization: `Bearer ${accessToken}`, // 액세스 토큰을 헤더에 추가
+      },
+    });
   } catch (error) {
+    if (error.response && error.response.status === 401) {
+      console.error("Unauthorized: Invalid or expired token");
+    } else {
+      console.error("Error deleting info:", error);
+    }
     throw error;
   }
 };
-
 // 보물 카운트 증가 요청 (새로 추가된 부분)
 export const incrementTreasureCount = async (treasureID) => {
   try {

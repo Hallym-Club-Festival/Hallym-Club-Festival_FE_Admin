@@ -2,8 +2,6 @@ import React, { useState, useEffect } from "react";
 import "./Lost.css";
 import Background2 from "../../components/Background/Background2";
 import { FaSearch } from "react-icons/fa";
-import { IoIosArrowBack } from "react-icons/io";
-import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import LostPlus from "../../assets/images/Plus.png";
 import { getLost } from "../../apis/axios";
@@ -11,7 +9,6 @@ import { getLost } from "../../apis/axios";
 const Lost = () => {
   const [lostItems, setLostItems] = useState([]);
   const [search, setSearch] = useState("");
-  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchLostItems = async () => {
@@ -36,15 +33,17 @@ const Lost = () => {
       item.FoundIn.toLowerCase().includes(search.toLowerCase())
   );
 
-  const handleClickMain = () => {
-    navigate("/host");
-  };
-
   return (
     <div className="lostMain">
       <Background2 />
-      <div className="lostTitle">
-        분실물 <IoIosArrowBack onClick={handleClickMain} className="lostIcon" />
+      <div className="fotune_header">
+        <div className="header-left">
+          <Link to="/host" style={{ color: "white", textDecoration: "none" }}>
+            &lt;
+          </Link>
+        </div>
+        <div className="header-mid">분실물</div>
+        <div className="header-right"></div>
       </div>
       <div className="lostSearch">
         <input
