@@ -66,8 +66,7 @@ const Host = () => {
   // 로그아웃 함수
   const handleLogout = () => {
     // 로컬 스토리지나 세션 스토리지에서 토큰 제거
-    localStorage.removeItem("token");
-    sessionStorage.removeItem("token");
+    localStorage.removeItem("accessToken");
 
     // 안내 문구를 표시
     alert("로그아웃되었습니다.");

@@ -16,6 +16,7 @@
   align-items: center;
   position: relative; /* absolute에서 relative로 변경 */
   font-family: "SEBANG_Gothic_Bold";
+  padding: 0 5%;
 }
 
 .header-left,

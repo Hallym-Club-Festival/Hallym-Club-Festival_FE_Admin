@@ -1,4 +1,4 @@
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes, Navigate } from "react-router-dom";
 import "./App.css";
 import { initVh } from "../src/utils/setVh";
 import React, { useEffect } from "react";
@@ -10,6 +10,11 @@ import Fotune from "./pages/Fotune/Fotune.jsx";
 import Lost from "./pages/Lost/Lost.jsx";
 import LostPlus from "./pages/Lost/LostPlus.jsx";
 import InfoPlus from "./pages/Info/InfoPlus.jsx";
+
+const PrivateRoute = ({ children }) => {
+  const token = localStorage.getItem("accessToken");
+  return token ? children : <Navigate to="/" />;
+};
 
 function App() {
   useEffect(() => {
@@ -23,12 +28,54 @@ function App() {
       <div className="phone_size">
         <Routes>
           <Route path="/" exact={true} element={<Login />} />
-          <Route path="/host" element={<Host />} />
-          <Route path="/info" element={<Info />} />
-          <Route path="/lost" element={<Lost />} />
-          <Route path="/fotune" element={<Fotune />} />
-          <Route path="/lostplus" element={<LostPlus />} />
-          <Route path="/infoplus" element={<InfoPlus />} />
+          <Route
+            path="/host"
+            element={
+              <PrivateRoute>
+                <Host />
+              </PrivateRoute>
+            }
+          />
+          <Route
+            path="/info"
+            element={
+              <PrivateRoute>
+                <Info />
+              </PrivateRoute>
+            }
+          />
+          <Route
+            path="/lost"
+            element={
+              <PrivateRoute>
+                <Lost />
+              </PrivateRoute>
+            }
+          />
+          <Route
+            path="/fotune"
+            element={
+              <PrivateRoute>
+                <Fotune />
+              </PrivateRoute>
+            }
+          />
+          <Route
+            path="/lostplus"
+            element={
+              <PrivateRoute>
+                <LostPlus />
+              </PrivateRoute>
+            }
+          />
+          <Route
+            path="/infoplus"
+            element={
+              <PrivateRoute>
+                <InfoPlus />
+              </PrivateRoute>
+            }
+          />
         </Routes>
       </div>
     </>
