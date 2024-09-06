@@ -4,15 +4,15 @@ import Background from "../../components/Background/Background";
 import { Link, useNavigate } from "react-router-dom";
 import { postInfo } from "../../apis/axios";
 
-const InfoPlus = () => {
-  const Spacer = () => {
-    return <div style={{ height: "20%", width: "60px" }} />;
-  };
+const Spacer = () => {
+  return <div style={{ height: "20%", width: "60px" }} />;
+};
 
+const InfoPlus = () => {
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
 
-  const navigate = useNavigate(); // useNavigate 훅을 호출하여 navigate 변수에 할당
+  const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -22,7 +22,7 @@ const InfoPlus = () => {
       alert("업로드 성공");
       navigate("/info"); // 업로드 성공 시 페이지 이동
     } catch (error) {
-      alert(error.response ? error.response.data.message : "업로드 실패");
+      alert(error?.response?.data?.message || "업로드 실패");
       console.log(error);
     }
   };
@@ -47,12 +47,14 @@ const InfoPlus = () => {
           <h2>제목</h2>
           <input
             type="text"
+            value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="공지사항 제목을 입력하세요."
           />
 
           <h2>본문</h2>
           <textarea
+            value={content}
             onChange={(e) => setContent(e.target.value)}
             placeholder="본문 내용을 입력하세요."
           ></textarea>
