@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const axiosInstance = axios.create({
-  baseURL: "https://api-hallym-club-festival.com",
+  baseURL: "https://api-hallym-club.site",
   timeout: 6000,
 });
 
