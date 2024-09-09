@@ -136,9 +136,12 @@
 
 .LostDelete_button {
   display: flex;
-  margin-left: 15%;
+  margin-left: 5%;
   height: 30px;
   width: 30px;
   align-items: center;
   justify-content: center;
+  background-color: #a1bbd1c9;
+  border: none;
+  color: white;
 }
