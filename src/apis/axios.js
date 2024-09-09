@@ -117,6 +117,27 @@ export const deleteInfo = async (id) => {
     throw error;
   }
 };
+export const deleteLost = async (id) => {
+  try {
+    const accessToken = localStorage.getItem("accessToken"); // 액세스 토큰 가져오기
+    if (!accessToken) {
+      throw new Error("No access token found");
+    }
+
+    await axiosInstance.delete(`/lostItems/${id}`, {
+      headers: {
+        Authorization: `Bearer ${accessToken}`, // 액세스 토큰을 헤더에 추가
+      },
+    });
+  } catch (error) {
+    if (error.response && error.response.status === 401) {
+      console.error("Unauthorized: Invalid or expired token");
+    } else {
+      console.error("Error deleting info:", error);
+    }
+    throw error;
+  }
+};
 // 보물 카운트 증가 요청 (새로 추가된 부분)
 export const incrementTreasureCount = async (treasureID) => {
   try {

@@ -4,11 +4,13 @@ import Background2 from "../../components/Background/Background2";
 import { FaSearch } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import LostPlus from "../../assets/images/Plus.png";
-import { getLost } from "../../apis/axios";
+import { getLost, deleteLost } from "../../apis/axios"; // deleteLost 추가
+import DropdownMenu from "../DropDownMenu/DropDownMenu"; // DropdownMenu 컴포넌트 추가
 
 const Lost = () => {
   const [lostItems, setLostItems] = useState([]);
   const [search, setSearch] = useState("");
+  const [activeMenu, setActiveMenu] = useState(null); // activeMenu 상태 추가
 
   useEffect(() => {
     const fetchLostItems = async () => {
@@ -24,6 +26,31 @@ const Lost = () => {
 
   const onChange = (e) => {
     setSearch(e.target.value);
+  };
+
+  // handleEdit 함수: 수정 기능 추가
+  const handleEdit = (title) => {
+    console.log(`${title} 항목을 수정합니다.`);
+    // 여기에서 수정 기능을 구현
+  };
+
+  // handleDelete 함수: 삭제 기능 추가
+  const handleDelete = async (itemID, title) => {
+    const confirmation = window.confirm(
+      `"${title}" 게시물을 삭제하시겠습니까?`
+    );
+    if (!confirmation) return;
+
+    try {
+      await deleteLost(itemID); // 서버에 삭제 요청
+      alert("분실물 게시물이 성공적으로 삭제되었습니다.");
+      setLostItems((prevItems) =>
+        prevItems.filter((item) => item.ItemID !== itemID)
+      ); // UI 업데이트
+    } catch (error) {
+      console.error("분실물 게시물 삭제 중 에러가 발생했습니다.", error);
+      alert("삭제하는 중 오류가 발생했습니다. 다시 시도해주세요.");
+    }
   };
 
   // Filtered lost items based on search input
@@ -57,7 +84,7 @@ const Lost = () => {
       </div>
       <div className="lostItemsContainer">
         {filteredLostItems.length > 0 ? (
-          filteredLostItems.map((item) => (
+          filteredLostItems.map((item, index) => (
             <div className="item1" key={item.ItemID}>
               {item.Image && item.Image.ImageURL && (
                 <img
@@ -70,10 +97,26 @@ const Lost = () => {
                 <p className="bigTitle">{item.ItemName}</p>
                 <p className="smallTitle">{item.FoundIn}</p>
               </div>
+              {/* 클릭 시 DropdownMenu 활성화 */}
+              <button
+                className="LostDelete_button"
+                onClick={() =>
+                  setActiveMenu(activeMenu === index ? null : index)
+                }
+              >
+                ⋮
+              </button>
+              {activeMenu === index && (
+                <DropdownMenu
+                  onEdit={() => handleEdit(item.Title)}
+                  onDelete={() => handleDelete(item.ItemID, item.ItemName)}
+                  id={item.ItemID}
+                />
+              )}
             </div>
           ))
         ) : (
-          <div className="noResults">검색 결과가 없습니다.</div> // No results message
+          <div className="noResults">검색 결과가 없습니다.</div>
         )}
       </div>
 
