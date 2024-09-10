@@ -46,7 +46,7 @@
   margin-top: 60px; /* header height만큼의 margin 추가 */
   flex-direction: column;
   justify-content: space-around;
-  height: 650px;
+  height: 600px;
 }
 
 .f_img {
