@@ -45,7 +45,7 @@ const Fotune = () => {
     }
   };
 
-  const colors = [
+  const colorss = [
     "#ffaead",
     "#ffd7a6",
     "#fdffb6",
@@ -71,7 +71,7 @@ const Fotune = () => {
           <div
             key={treasure.TreasureID}
             className="f_box"
-            style={{ backgroundColor: colors[index % colors.length] }} // 인덱스 기반 배경 색상
+            style={{ backgroundColor: colorss[index % colorss.length] }} // 인덱스 기반 배경 색상
           >
             <img
               className="f_img"
