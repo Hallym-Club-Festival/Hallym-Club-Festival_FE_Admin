@@ -46,7 +46,7 @@
   margin-top: 20px; /* header height만큼의 margin 추가 */
   flex-direction: column;
   justify-content: space-around;
-  height: 800px;
+  height: 550px;
   overflow-y: auto; /* 세로 스크롤 추가 */
 }
 
