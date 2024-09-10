@@ -43,10 +43,10 @@
   display: flex;
   width: 100%;
   padding: 0 3% 0 3%;
-  margin-top: 60px; /* header height만큼의 margin 추가 */
+  margin-top: 20px; /* header height만큼의 margin 추가 */
   flex-direction: column;
   justify-content: space-around;
-  height: 600px;
+  height: 550px;
 }
 
 .f_img {
